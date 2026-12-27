@@ -44,6 +44,8 @@ class TungKeyboardService : InputMethodService(), TungKeyboardView.KeyboardActio
         prefs.registerListener(preferenceChangeListener)
     }
 
+    override fun onEvaluateFullscreenMode(): Boolean = false
+
     override fun onCreateInputView(): View {
         val view = TungKeyboardView(this).apply {
             actionListener = this@TungKeyboardService

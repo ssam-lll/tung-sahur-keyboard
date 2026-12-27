@@ -11,6 +11,7 @@ import android.util.TypedValue
 import android.view.Gravity
 import android.view.LayoutInflater
 import android.view.MotionEvent
+import android.view.ViewGroup
 import android.view.inputmethod.EditorInfo
 import android.widget.FrameLayout
 import android.widget.LinearLayout
@@ -76,6 +77,10 @@ class TungKeyboardView @JvmOverloads constructor(
     )
 
     init {
+        layoutParams = ViewGroup.LayoutParams(
+            ViewGroup.LayoutParams.MATCH_PARENT,
+            ViewGroup.LayoutParams.WRAP_CONTENT
+        )
         LayoutInflater.from(context).inflate(R.layout.keyboard_root, this, true)
         rowsContainer = findViewById(R.id.keyboardRowsContainer)
         rebuildKeyboard()
