@@ -33,7 +33,6 @@ class TungKeyboardService : InputMethodService(), TungKeyboardView.KeyboardActio
                     lastCustomAudioPath = currentCustomPath
                     soundEngine.reloadCustomSound()
                 }
-                keyboardView?.updateMuteState(prefs.isMuted)
             }
         }
 
@@ -48,7 +47,6 @@ class TungKeyboardService : InputMethodService(), TungKeyboardView.KeyboardActio
     override fun onCreateInputView(): View {
         val view = TungKeyboardView(this).apply {
             actionListener = this@TungKeyboardService
-            updateMuteState(prefs.isMuted)
             currentInputEditorInfo?.let { info ->
                 updateImeOptions(info.imeOptions)
             }
@@ -64,21 +62,14 @@ class TungKeyboardService : InputMethodService(), TungKeyboardView.KeyboardActio
             lastCustomAudioPath = currentCustomPath
             soundEngine.reloadCustomSound()
         }
-        keyboardView?.updateMuteState(prefs.isMuted)
         keyboardView?.updateImeOptions(info?.imeOptions ?: EditorInfo.IME_NULL)
     }
 
     override fun onTextKey(text: String, isSpecialKey: Boolean) {
         val ic = currentInputConnection ?: return
         ic.commitText(text, 1)
-
-        val result = soundEngine.playKeyTap(isSpecialKey = isSpecialKey, isBackspace = false)
-        triggerHaptic(strong = result.isComboTriggered)
-        keyboardView?.showHitFeedback(
-            comboCount = result.comboCount,
-            isComboTriggered = result.isComboTriggered,
-            visualEffectsEnabled = prefs.visualEffectsEnabled
-        )
+        soundEngine.playKeyTap(isSpecialKey = isSpecialKey, isBackspace = false)
+        triggerHaptic()
     }
 
     override fun onBackspace() {
@@ -89,15 +80,8 @@ class TungKeyboardService : InputMethodService(), TungKeyboardView.KeyboardActio
         } else {
             ic.deleteSurroundingText(1, 0)
         }
-
-        val result = soundEngine.playKeyTap(isSpecialKey = false, isBackspace = true)
-        triggerHaptic(strong = false)
-        keyboardView?.showHitFeedback(
-            comboCount = result.comboCount,
-            isComboTriggered = result.isComboTriggered,
-            visualEffectsEnabled = prefs.visualEffectsEnabled,
-            isBackspace = true
-        )
+        soundEngine.playKeyTap(isSpecialKey = false, isBackspace = true)
+        triggerHaptic()
     }
 
     override fun onEnter() {
@@ -117,25 +101,8 @@ class TungKeyboardService : InputMethodService(), TungKeyboardView.KeyboardActio
             sendDownUpKeyEvents(KeyEvent.KEYCODE_ENTER)
         }
 
-        val result = soundEngine.playKeyTap(isSpecialKey = true, isBackspace = false)
-        triggerHaptic(strong = result.isComboTriggered)
-        keyboardView?.showHitFeedback(
-            comboCount = result.comboCount,
-            isComboTriggered = result.isComboTriggered,
-            visualEffectsEnabled = prefs.visualEffectsEnabled
-        )
-    }
-
-    override fun onSahurBurst() {
-        soundEngine.playComboBurst()
-        triggerHaptic(strong = true)
-        keyboardView?.showSahurBurstFeedback(prefs.visualEffectsEnabled)
-    }
-
-    override fun onToggleMute(): Boolean {
-        val newMuted = !prefs.isMuted
-        prefs.isMuted = newMuted
-        return newMuted
+        soundEngine.playKeyTap(isSpecialKey = true, isBackspace = false)
+        triggerHaptic()
     }
 
     override fun onOpenSettings() {
@@ -149,16 +116,15 @@ class TungKeyboardService : InputMethodService(), TungKeyboardView.KeyboardActio
         }
     }
 
-    private fun triggerHaptic(strong: Boolean) {
+    private fun triggerHaptic() {
         if (!prefs.hapticEnabled) return
         try {
             val vibrator = resolveVibrator() ?: return
             if (!vibrator.hasVibrator()) return
 
-            val durationMs = if (strong) 36L else 18L
+            val durationMs = 16L
             if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
-                val amplitude = if (strong) 210 else 95
-                vibrator.vibrate(VibrationEffect.createOneShot(durationMs, amplitude))
+                vibrator.vibrate(VibrationEffect.createOneShot(durationMs, 85))
             } else {
                 @Suppress("DEPRECATION")
                 vibrator.vibrate(durationMs)

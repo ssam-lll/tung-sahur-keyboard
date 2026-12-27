@@ -51,7 +51,7 @@
                 android:layout_height="wrap_content"
                 android:layout_marginTop="4dp"
                 android:gravity="center"
-                android:text="Teclado con sonido de madera 🥁"
+                android:text="Teclado personalizado con sonido"
                 android:textColor="#D6B89C"
                 android:textSize="14sp" />
         </LinearLayout>
@@ -69,7 +69,7 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginBottom="12dp"
-                android:text="⚙️ Activar el Teclado"
+                android:text="Configuración del teclado"
                 android:textColor="#F59E0B"
                 android:textSize="16sp"
                 android:textStyle="bold" />
@@ -79,7 +79,7 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginBottom="6dp"
-                android:text="⚠️ Paso 1: Teclado aún no activado"
+                android:text="Paso 1: Pendiente de activar"
                 android:textColor="#FDE68A"
                 android:textSize="13sp" />
 
@@ -90,7 +90,7 @@
                 android:layout_marginBottom="14dp"
                 android:paddingTop="12dp"
                 android:paddingBottom="12dp"
-                android:text="1. Activar Teclado en Ajustes"
+                android:text="1. Activar teclado"
                 android:textAllCaps="false"
                 android:textColor="#1E130C"
                 android:textSize="14sp"
@@ -103,7 +103,7 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginBottom="6dp"
-                android:text="⚠️ Paso 2: Teclado aún no seleccionado"
+                android:text="Paso 2: Pendiente de seleccionar"
                 android:textColor="#FDE68A"
                 android:textSize="13sp" />
 
@@ -113,7 +113,7 @@
                 android:layout_height="wrap_content"
                 android:paddingTop="12dp"
                 android:paddingBottom="12dp"
-                android:text="2. Seleccionar Teclado"
+                android:text="2. Seleccionar teclado"
                 android:textAllCaps="false"
                 android:textColor="#FEF3C7"
                 android:textSize="14sp"
@@ -137,7 +137,7 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginBottom="10dp"
-                android:text="⌨️ Prueba en Vivo"
+                android:text="Prueba en vivo"
                 android:textColor="#F59E0B"
                 android:textSize="16sp"
                 android:textStyle="bold" />
@@ -147,7 +147,7 @@
                 style="@style/Widget.Material3.TextInputLayout.OutlinedBox"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:hint="Escribe aquí para probar el TUNG TUNG TUNG..."
+                android:hint="Prueba tu teclado aquí..."
                 android:textColorHint="#B89B7E"
                 app:boxBackgroundColor="#1E130C"
                 app:boxCornerRadiusBottomEnd="12dp"
@@ -183,7 +183,7 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginBottom="8dp"
-                android:text="🥁 Modo de Sonido"
+                android:text="Sonido del teclado"
                 android:textColor="#F59E0B"
                 android:textSize="16sp"
                 android:textStyle="bold" />
@@ -199,27 +199,7 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:paddingStart="6dp"
-                    android:text="🪵 Tung Clásico"
-                    android:textColor="#FEF3C7"
-                    android:textSize="15sp"
-                    app:buttonTint="#F59E0B" />
-
-                <com.google.android.material.radiobutton.MaterialRadioButton
-                    android:id="@+id/rbDeep"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:paddingStart="6dp"
-                    android:text="🥁 Tung Profundo"
-                    android:textColor="#FEF3C7"
-                    android:textSize="15sp"
-                    app:buttonTint="#F59E0B" />
-
-                <com.google.android.material.radiobutton.MaterialRadioButton
-                    android:id="@+id/rbCombo"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:paddingStart="6dp"
-                    android:text="🔥 Modo Combo"
+                    android:text="Sonido Tung (Pack)"
                     android:textColor="#FEF3C7"
                     android:textSize="15sp"
                     app:buttonTint="#F59E0B" />
@@ -229,7 +209,7 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:paddingStart="6dp"
-                    android:text="🎵 Audio Personalizado"
+                    android:text="Audio personalizado (MP3/WAV)"
                     android:textColor="#FEF3C7"
                     android:textSize="15sp"
                     app:buttonTint="#F59E0B" />
@@ -241,7 +221,7 @@
                 android:layout_height="wrap_content"
                 android:layout_marginStart="4dp"
                 android:layout_marginTop="4dp"
-                android:layout_marginBottom="10dp"
+                android:layout_marginBottom="12dp"
                 android:text="Ningún audio personalizado importado"
                 android:textColor="#C4A484"
                 android:textSize="12sp" />
@@ -251,10 +231,10 @@
                 style="@style/Widget.Material3.Button.OutlinedButton"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginBottom="12dp"
+                android:layout_marginBottom="10dp"
                 android:paddingTop="10dp"
                 android:paddingBottom="10dp"
-                android:text="📂 Importar tu propio audio (MP3/WAV)"
+                android:text="Importar audio (MP3/WAV)"
                 android:textAllCaps="false"
                 android:textColor="#FDE68A"
                 android:textSize="14sp"
@@ -262,43 +242,19 @@
                 app:strokeColor="#F59E0B"
                 app:strokeWidth="1.5dp" />
 
-            <LinearLayout
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnTestSound"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:orientation="horizontal">
-
-                <com.google.android.material.button.MaterialButton
-                    android:id="@+id/btnTestSound"
-                    android:layout_width="0dp"
-                    android:layout_height="wrap_content"
-                    android:layout_marginEnd="6dp"
-                    android:layout_weight="1"
-                    android:paddingTop="10dp"
-                    android:paddingBottom="10dp"
-                    android:text="🔊 Probar sonido"
-                    android:textAllCaps="false"
-                    android:textColor="#1E130C"
-                    android:textSize="13sp"
-                    android:textStyle="bold"
-                    app:backgroundTint="#F59E0B"
-                    app:cornerRadius="12dp" />
-
-                <com.google.android.material.button.MaterialButton
-                    android:id="@+id/btnTestCombo"
-                    android:layout_width="0dp"
-                    android:layout_height="wrap_content"
-                    android:layout_marginStart="6dp"
-                    android:layout_weight="1"
-                    android:paddingTop="10dp"
-                    android:paddingBottom="10dp"
-                    android:text="🔥 Probar Combo SAHUR!"
-                    android:textAllCaps="false"
-                    android:textColor="#FEF3C7"
-                    android:textSize="13sp"
-                    android:textStyle="bold"
-                    app:backgroundTint="#B45309"
-                    app:cornerRadius="12dp" />
-            </LinearLayout>
+                android:paddingTop="10dp"
+                android:paddingBottom="10dp"
+                android:text="Probar sonido"
+                android:textAllCaps="false"
+                android:textColor="#1E130C"
+                android:textSize="14sp"
+                android:textStyle="bold"
+                app:backgroundTint="#F59E0B"
+                app:cornerRadius="12dp" />
         </LinearLayout>
 
         <!-- 5. Settings Card -->
@@ -313,7 +269,7 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginBottom="12dp"
-                android:text="🎛️ Personalización"
+                android:text="Ajustes"
                 android:textColor="#F59E0B"
                 android:textSize="16sp"
                 android:textStyle="bold" />
@@ -328,7 +284,7 @@
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
                     android:layout_weight="1"
-                    android:text="🔊 Volumen"
+                    android:text="Volumen"
                     android:textColor="#FEF3C7"
                     android:textSize="14sp"
                     android:textStyle="bold" />
@@ -361,16 +317,7 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="4dp"
-                android:text="Variación de tono (suena más natural)"
-                android:textColor="#FEF3C7"
-                android:textSize="14sp" />
-
-            <com.google.android.material.materialswitch.MaterialSwitch
-                android:id="@+id/switchComboEnabled"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="6dp"
-                android:text="Modo Combo (cada 3 teclas: Tung-Tung-Tung!)"
+                android:text="Variación de tono"
                 android:textColor="#FEF3C7"
                 android:textSize="14sp" />
 
@@ -379,16 +326,7 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="6dp"
-                android:text="Vibración háptica"
-                android:textColor="#FEF3C7"
-                android:textSize="14sp" />
-
-            <com.google.android.material.materialswitch.MaterialSwitch
-                android:id="@+id/switchVisualEffects"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="6dp"
-                android:text="Efecto visual &quot;¡TUNG!&quot; al escribir"
+                android:text="Vibración al escribir"
                 android:textColor="#FEF3C7"
                 android:textSize="14sp" />
         </LinearLayout>

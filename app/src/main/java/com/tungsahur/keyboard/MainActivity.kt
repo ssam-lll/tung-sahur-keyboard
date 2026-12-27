@@ -2,6 +2,7 @@ package com.tungsahur.keyboard
 
 import android.content.Context
 import android.content.Intent
+import android.graphics.Color
 import android.net.Uri
 import android.os.Bundle
 import android.provider.OpenableColumns
@@ -88,7 +89,6 @@ class MainActivity : AppCompatActivity() {
 
     private fun setupListeners() {
         binding.ivMascot.setOnClickListener {
-            animateMascotHit(strong = false)
             soundEngine.testCurrentSound()
         }
 
@@ -113,8 +113,6 @@ class MainActivity : AppCompatActivity() {
             if (isSyncingUi) return@setOnCheckedChangeListener
             val mode = when (checkedId) {
                 R.id.rbClassic -> TungPrefs.SoundMode.CLASSIC
-                R.id.rbDeep -> TungPrefs.SoundMode.DEEP
-                R.id.rbCombo -> TungPrefs.SoundMode.COMBO
                 R.id.rbCustom -> TungPrefs.SoundMode.CUSTOM
                 else -> return@setOnCheckedChangeListener
             }
@@ -122,14 +120,13 @@ class MainActivity : AppCompatActivity() {
             if (mode == TungPrefs.SoundMode.CUSTOM && !hasValidCustomAudio()) {
                 Toast.makeText(
                     this,
-                    "Primero importa un audio MP3 o WAV 🎵",
+                    "Primero importa un archivo de audio MP3 o WAV",
                     Toast.LENGTH_SHORT
                 ).show()
             }
 
             prefs.soundMode = mode
             soundEngine.testCurrentSound()
-            animateMascotHit(strong = mode == TungPrefs.SoundMode.COMBO)
         }
 
         binding.btnImportAudio.setOnClickListener {
@@ -137,13 +134,7 @@ class MainActivity : AppCompatActivity() {
         }
 
         binding.btnTestSound.setOnClickListener {
-            animateMascotHit(strong = false)
             soundEngine.testCurrentSound()
-        }
-
-        binding.btnTestCombo.setOnClickListener {
-            animateMascotHit(strong = true)
-            soundEngine.playComboBurst()
         }
 
         binding.sliderVolume.addOnChangeListener { _, value, fromUser ->
@@ -163,21 +154,9 @@ class MainActivity : AppCompatActivity() {
             }
         }
 
-        binding.switchComboEnabled.setOnCheckedChangeListener { _, isChecked ->
-            if (!isSyncingUi) {
-                prefs.comboEnabled = isChecked
-            }
-        }
-
         binding.switchHaptic.setOnCheckedChangeListener { _, isChecked ->
             if (!isSyncingUi) {
                 prefs.hapticEnabled = isChecked
-            }
-        }
-
-        binding.switchVisualEffects.setOnCheckedChangeListener { _, isChecked ->
-            if (!isSyncingUi) {
-                prefs.visualEffectsEnabled = isChecked
             }
         }
     }
@@ -185,11 +164,10 @@ class MainActivity : AppCompatActivity() {
     private fun syncUiFromPrefs() {
         isSyncingUi = true
         try {
-            val radioId = when (prefs.soundMode) {
-                TungPrefs.SoundMode.CLASSIC -> R.id.rbClassic
-                TungPrefs.SoundMode.DEEP -> R.id.rbDeep
-                TungPrefs.SoundMode.COMBO -> R.id.rbCombo
-                TungPrefs.SoundMode.CUSTOM -> R.id.rbCustom
+            val radioId = if (prefs.soundMode == TungPrefs.SoundMode.CUSTOM) {
+                R.id.rbCustom
+            } else {
+                R.id.rbClassic
             }
             if (binding.rgSoundMode.checkedRadioButtonId != radioId) {
                 binding.rgSoundMode.check(radioId)
@@ -197,7 +175,7 @@ class MainActivity : AppCompatActivity() {
 
             val customName = prefs.customAudioName
             binding.tvCustomAudioName.text = if (hasValidCustomAudio() && !customName.isNullOrBlank()) {
-                "🎵 Archivo importado: $customName"
+                "Archivo importado: $customName"
             } else {
                 "Ningún audio personalizado importado"
             }
@@ -207,9 +185,7 @@ class MainActivity : AppCompatActivity() {
             binding.tvVolumeValue.text = "$volumePercent%"
 
             binding.switchPitchVariation.isChecked = prefs.pitchVariation
-            binding.switchComboEnabled.isChecked = prefs.comboEnabled
             binding.switchHaptic.isChecked = prefs.hapticEnabled
-            binding.switchVisualEffects.isChecked = prefs.visualEffectsEnabled
         } finally {
             isSyncingUi = false
         }
@@ -225,16 +201,20 @@ class MainActivity : AppCompatActivity() {
         ).orEmpty()
         val isSelected = defaultIme.startsWith("$packageName/") || defaultIme.contains(packageName)
 
-        binding.tvStep1Status.text = if (isEnabled) {
-            "✅ Paso 1: Teclado activado en Ajustes"
+        if (isEnabled) {
+            binding.tvStep1Status.text = "Paso 1: Activado"
+            binding.tvStep1Status.setTextColor(Color.parseColor("#86EFAC"))
         } else {
-            "⚠️ Paso 1: Activa \"Tung Tung Tung Sahur\" en Ajustes"
+            binding.tvStep1Status.text = "Paso 1: Pendiente de activar en Ajustes"
+            binding.tvStep1Status.setTextColor(Color.parseColor("#FDE68A"))
         }
 
-        binding.tvStep2Status.text = if (isSelected) {
-            "✅ Paso 2: Teclado seleccionado y listo para sonar"
+        if (isSelected) {
+            binding.tvStep2Status.text = "Paso 2: Seleccionado como teclado activo"
+            binding.tvStep2Status.setTextColor(Color.parseColor("#86EFAC"))
         } else {
-            "⚠️ Paso 2: Selecciona el teclado para empezar a usarlo"
+            binding.tvStep2Status.text = "Paso 2: Pendiente de seleccionar"
+            binding.tvStep2Status.setTextColor(Color.parseColor("#FDE68A"))
         }
     }
 
@@ -272,12 +252,11 @@ class MainActivity : AppCompatActivity() {
             soundEngine.reloadCustomSound()
 
             syncUiFromPrefs()
-            animateMascotHit(strong = false)
             soundEngine.testCurrentSound()
 
             Toast.makeText(
                 this,
-                "✅ Audio importado: $displayName",
+                "Audio importado: $displayName",
                 Toast.LENGTH_SHORT
             ).show()
         } catch (e: Exception) {
@@ -323,25 +302,5 @@ class MainActivity : AppCompatActivity() {
     private fun hasValidCustomAudio(): Boolean {
         val path = prefs.customAudioPath ?: return false
         return File(path).exists()
-    }
-
-    private fun animateMascotHit(strong: Boolean) {
-        val scale = if (strong) 1.2f else 1.12f
-        val rotation = if (strong) 10f else 6f
-        binding.ivMascot.animate().cancel()
-        binding.ivMascot.animate()
-            .scaleX(scale)
-            .scaleY(scale)
-            .rotation(rotation)
-            .setDuration(75L)
-            .withEndAction {
-                binding.ivMascot.animate()
-                    .scaleX(1f)
-                    .scaleY(1f)
-                    .rotation(0f)
-                    .setDuration(110L)
-                    .start()
-            }
-            .start()
     }
 }

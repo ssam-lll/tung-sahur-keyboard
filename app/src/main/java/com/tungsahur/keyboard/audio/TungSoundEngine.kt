@@ -49,6 +49,9 @@ class TungSoundEngine(
     @Volatile
     private var isReleased: Boolean = false
 
+    @Volatile
+    private var lastStreamId: Int = 0
+
     private var fallbackMediaPlayer: MediaPlayer? = null
     private val mediaPlayerLock = Any()
 
@@ -115,7 +118,11 @@ class TungSoundEngine(
 
         val played = when {
             isBackspace -> {
-                playPoolSound(backspaceSoundId, volume * 0.9f, computePitch(base = 1.0f))
+                if (prefs.soundMode == TungPrefs.SoundMode.CUSTOM && hasValidCustomFile()) {
+                    playCustomSound(volume * 0.85f, accentPitch = 1.12f)
+                } else {
+                    playPoolSound(classicSoundId, volume * 0.85f, computePitch(base = 1.12f))
+                }
             }
             isComboTriggered -> {
                 if (prefs.soundMode == TungPrefs.SoundMode.CUSTOM && hasValidCustomFile()) {
@@ -271,10 +278,21 @@ class TungSoundEngine(
         if (isReleased || soundId == 0) return false
         val clampedVol = volume.coerceIn(0.0f, 1.0f)
         val clampedRate = rate.coerceIn(0.5f, 2.0f)
+        val prevStream = lastStreamId
+        if (prevStream != 0) {
+            try {
+                soundPool.stop(prevStream)
+            } catch (_: Exception) {
+                // Ignore stop error
+            }
+        }
         val streamId = try {
             soundPool.play(soundId, clampedVol, clampedVol, 1, 0, clampedRate)
         } catch (_: Exception) {
             0
+        }
+        if (streamId != 0) {
+            lastStreamId = streamId
         }
         return streamId != 0
     }

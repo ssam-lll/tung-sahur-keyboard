@@ -1,0 +1,164 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:aapt="http://schemas.android.com/aapt"
+    android:width="540dp"
+    android:height="320dp"
+    android:viewportWidth="540"
+    android:viewportHeight="320">
+
+    <!-- Sleek dark keyboard backdrop with subtle warm center vignette -->
+    <path android:pathData="M0,0 L540,0 L540,320 L0,320 Z">
+        <aapt:attr name="android:fillColor">
+            <gradient
+                android:centerX="270"
+                android:centerY="165"
+                android:gradientRadius="320"
+                android:type="radial">
+                <item
+                    android:color="#3A281E"
+                    android:offset="0.0" />
+                <item
+                    android:color="#1E1816"
+                    android:offset="0.55" />
+                <item
+                    android:color="#111014"
+                    android:offset="1.0" />
+            </gradient>
+        </aapt:attr>
+    </path>
+
+    <!-- Soft ambient ground shadow under the mascot -->
+    <path
+        android:fillColor="#44000000"
+        android:pathData="M185,286 C185,274 355,274 355,286 C355,298 185,298 185,286 Z" />
+
+    <!-- Cute wooden Tung Tung Tung Sahur mascot centered cleanly (no fire, no emojis, no text) -->
+    <group
+        android:translateX="146"
+        android:translateY="16"
+        android:scaleX="2.5"
+        android:scaleY="2.5">
+
+        <!-- Wooden bat held gently at his side -->
+        <path
+            android:fillColor="#D99B58"
+            android:strokeColor="#4A2711"
+            android:strokeWidth="2.0"
+            android:strokeLineJoin="round"
+            android:pathData="M71,69 L85,28 C86.5,24 91.5,25 90.5,29.5 L77,72 C76,74.5 70,73 71,69 Z" />
+
+        <!-- Bat soft wood highlight -->
+        <path
+            android:fillColor="#F0BC7D"
+            android:pathData="M76.5,58 L86,30 L88,31 L78.5,59 Z" />
+
+        <!-- Little wooden legs -->
+        <path
+            android:fillColor="#8C5229"
+            android:strokeColor="#4A2711"
+            android:strokeWidth="2.0"
+            android:strokeLineJoin="round"
+            android:pathData="M37,82 L35,94 C35,97 42,97 43,94 L44,82 Z" />
+        <path
+            android:fillColor="#8C5229"
+            android:strokeColor="#4A2711"
+            android:strokeWidth="2.0"
+            android:strokeLineJoin="round"
+            android:pathData="M57,82 L58,94 C59,97 66,97 66,94 L64,82 Z" />
+
+        <!-- Main wooden log body -->
+        <path
+            android:fillColor="#A86534"
+            android:strokeColor="#4A2711"
+            android:strokeWidth="2.3"
+            android:strokeLineJoin="round"
+            android:pathData="M30,27 C30,21 70,21 70,27 L70,78 C70,85 30,85 30,78 Z" />
+
+        <!-- Soft cylindrical wood shading -->
+        <path
+            android:fillColor="#8B4F24"
+            android:pathData="M56,28 L68.8,28 L68.8,77 C68.8,81 61,83 56,83 Z" />
+
+        <!-- Lighter cut-wood top face -->
+        <path
+            android:fillColor="#E3B57C"
+            android:strokeColor="#4A2711"
+            android:strokeWidth="1.9"
+            android:pathData="M30,27 C30,21.5 70,21.5 70,27 C70,32.5 30,32.5 30,27 Z" />
+
+        <!-- Tree growth ring -->
+        <path
+            android:fillColor="#00000000"
+            android:strokeColor="#B07A45"
+            android:strokeWidth="1.2"
+            android:pathData="M39,27 C39,24.5 61,24.5 61,27 C61,29.5 39,29.5 39,27 Z" />
+
+        <!-- Subtle wood grain lines -->
+        <path
+            android:fillColor="#00000000"
+            android:strokeColor="#6E3B19"
+            android:strokeWidth="1.2"
+            android:strokeLineCap="round"
+            android:pathData="M36,36 L36,43 M64,63 L64,74 M37,66 L37,75" />
+
+        <!-- Left arm -->
+        <path
+            android:fillColor="#A86534"
+            android:strokeColor="#4A2711"
+            android:strokeWidth="2.0"
+            android:strokeLineCap="round"
+            android:pathData="M30,54 C21,55 18,62 22,67 C25,70 29,67 30,63" />
+
+        <!-- Right arm holding bat -->
+        <path
+            android:fillColor="#A86534"
+            android:strokeColor="#4A2711"
+            android:strokeWidth="2.0"
+            android:strokeLineCap="round"
+            android:pathData="M70,54 C76,55 80,60 76,65 C73,68 69,66 68,62" />
+
+        <!-- Big cute white eyes -->
+        <path
+            android:fillColor="#FFFDF7"
+            android:strokeColor="#3A1D0B"
+            android:strokeWidth="1.8"
+            android:pathData="M35.5,48 A6.8,6.8 0 1,1 49.1,48 A6.8,6.8 0 1,1 35.5,48 Z" />
+        <path
+            android:fillColor="#FFFDF7"
+            android:strokeColor="#3A1D0B"
+            android:strokeWidth="1.8"
+            android:pathData="M50.9,48 A6.8,6.8 0 1,1 64.5,48 A6.8,6.8 0 1,1 50.9,48 Z" />
+
+        <!-- Pupils -->
+        <path
+            android:fillColor="#231208"
+            android:pathData="M40.8,48.3 A2.9,2.9 0 1,1 46.6,48.3 A2.9,2.9 0 1,1 40.8,48.3 Z" />
+        <path
+            android:fillColor="#231208"
+            android:pathData="M56.2,48.3 A2.9,2.9 0 1,1 62.0,48.3 A2.9,2.9 0 1,1 56.2,48.3 Z" />
+
+        <!-- Eye highlights -->
+        <path
+            android:fillColor="#FFFFFF"
+            android:pathData="M41.7,46.6 A1.1,1.1 0 1,1 43.9,46.6 A1.1,1.1 0 1,1 41.7,46.6 Z" />
+        <path
+            android:fillColor="#FFFFFF"
+            android:pathData="M57.1,46.6 A1.1,1.1 0 1,1 59.3,46.6 A1.1,1.1 0 1,1 57.1,46.6 Z" />
+
+        <!-- Soft cute eyebrows -->
+        <path
+            android:fillColor="#00000000"
+            android:strokeColor="#3A1D0B"
+            android:strokeWidth="1.8"
+            android:strokeLineCap="round"
+            android:pathData="M37,39.5 C40,38.2 44,38.5 47,39.8 M63,39.5 C60,38.2 56,38.5 53,39.8" />
+
+        <!-- Small friendly smile -->
+        <path
+            android:fillColor="#00000000"
+            android:strokeColor="#3A1D0B"
+            android:strokeWidth="2.0"
+            android:strokeLineCap="round"
+            android:pathData="M43.5,61 C46.5,64.8 53.5,64.8 56.5,61" />
+    </group>
+</vector>

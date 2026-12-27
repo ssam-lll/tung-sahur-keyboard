@@ -38,7 +38,7 @@ class TungPrefs(context: Context) {
         }
 
     var comboEnabled: Boolean
-        get() = prefs.getBoolean(KEY_COMBO_ENABLED, true)
+        get() = prefs.getBoolean(KEY_COMBO_ENABLED, false)
         set(value) {
             prefs.edit().putBoolean(KEY_COMBO_ENABLED, value).apply()
         }
@@ -56,7 +56,7 @@ class TungPrefs(context: Context) {
         }
 
     var visualEffectsEnabled: Boolean
-        get() = prefs.getBoolean(KEY_VISUAL_EFFECTS_ENABLED, true)
+        get() = prefs.getBoolean(KEY_VISUAL_EFFECTS_ENABLED, false)
         set(value) {
             prefs.edit().putBoolean(KEY_VISUAL_EFFECTS_ENABLED, value).apply()
         }

@@ -11,12 +11,8 @@ import android.util.TypedValue
 import android.view.Gravity
 import android.view.LayoutInflater
 import android.view.MotionEvent
-import android.view.View
-import android.view.animation.DecelerateInterpolator
-import android.view.animation.OvershootInterpolator
 import android.view.inputmethod.EditorInfo
 import android.widget.FrameLayout
-import android.widget.ImageView
 import android.widget.LinearLayout
 import android.widget.TextView
 import androidx.core.content.ContextCompat
@@ -32,8 +28,6 @@ class TungKeyboardView @JvmOverloads constructor(
         fun onTextKey(text: String, isSpecialKey: Boolean = false)
         fun onBackspace()
         fun onEnter()
-        fun onSahurBurst()
-        fun onToggleMute(): Boolean
         fun onOpenSettings()
     }
 
@@ -42,19 +36,12 @@ class TungKeyboardView @JvmOverloads constructor(
 
     var actionListener: KeyboardActionListener? = null
 
-    private val ivMascot: ImageView
-    private val tvComboBadge: TextView
-    private val btnSahurBurst: TextView
-    private val btnMute: TextView
-    private val btnSettings: TextView
     private val rowsContainer: LinearLayout
-    private val effectsOverlay: FrameLayout
 
     private var currentPage: KeyboardPage = KeyboardPage.LETTERS
     private var shiftState: ShiftState = ShiftState.OFF
     private var lastShiftTapTime: Long = 0L
     private var currentImeOptions: Int = EditorInfo.IME_NULL
-    private var lastPressedAnchor: View? = null
 
     private val letterButtons = mutableListOf<TextView>()
     private var shiftButton: TextView? = null
@@ -68,10 +55,6 @@ class TungKeyboardView @JvmOverloads constructor(
             actionListener?.onBackspace()
             handler.postDelayed(this, BACKSPACE_REPEAT_INTERVAL_MS)
         }
-    }
-
-    private val resetComboBadgeRunnable = Runnable {
-        tvComboBadge.text = context.getString(R.string.toolbar_combo_ready)
     }
 
     private val letterRows = listOf(
@@ -94,93 +77,13 @@ class TungKeyboardView @JvmOverloads constructor(
 
     init {
         LayoutInflater.from(context).inflate(R.layout.keyboard_root, this, true)
-        ivMascot = findViewById(R.id.ivMascot)
-        tvComboBadge = findViewById(R.id.tvComboBadge)
-        btnSahurBurst = findViewById(R.id.btnSahurBurst)
-        btnMute = findViewById(R.id.btnMute)
-        btnSettings = findViewById(R.id.btnSettings)
         rowsContainer = findViewById(R.id.keyboardRowsContainer)
-        effectsOverlay = findViewById(R.id.effectsOverlay)
-
-        setupToolbar()
         rebuildKeyboard()
-    }
-
-    private fun setupToolbar() {
-        ivMascot.setOnClickListener {
-            lastPressedAnchor = ivMascot
-            actionListener?.onSahurBurst()
-        }
-        btnSahurBurst.setOnClickListener {
-            lastPressedAnchor = btnSahurBurst
-            actionListener?.onSahurBurst()
-        }
-        btnMute.setOnClickListener {
-            val muted = actionListener?.onToggleMute() ?: false
-            updateMuteState(muted)
-        }
-        btnSettings.setOnClickListener {
-            actionListener?.onOpenSettings()
-        }
-    }
-
-    fun updateMuteState(isMuted: Boolean) {
-        btnMute.text = if (isMuted) "🔇" else "🔊"
-        btnMute.alpha = if (isMuted) 0.65f else 1.0f
     }
 
     fun updateImeOptions(imeOptions: Int) {
         currentImeOptions = imeOptions
         enterButton?.text = resolveEnterLabel(imeOptions)
-    }
-
-    fun showHitFeedback(
-        comboCount: Int,
-        isComboTriggered: Boolean,
-        visualEffectsEnabled: Boolean,
-        isBackspace: Boolean = false
-    ) {
-        bounceMascot(strong = isComboTriggered)
-
-        handler.removeCallbacks(resetComboBadgeRunnable)
-        if (comboCount > 1) {
-            tvComboBadge.text = context.getString(R.string.toolbar_combo_format, comboCount)
-            if (isComboTriggered) {
-                popView(tvComboBadge, 1.22f)
-            }
-        } else {
-            tvComboBadge.text = context.getString(R.string.toolbar_combo_ready)
-        }
-        handler.postDelayed(resetComboBadgeRunnable, COMBO_BADGE_RESET_MS)
-
-        if (visualEffectsEnabled) {
-            val popupText = when {
-                isComboTriggered -> "🔥 TUNG x$comboCount!"
-                isBackspace -> "THOCK!"
-                else -> "TUNG!"
-            }
-            spawnFloatingPopup(
-                anchor = lastPressedAnchor,
-                text = popupText,
-                isBig = isComboTriggered
-            )
-        }
-    }
-
-    fun showSahurBurstFeedback(visualEffectsEnabled: Boolean) {
-        bounceMascot(strong = true)
-        tvComboBadge.text = "🔥 TUNG TUNG SAHUR!"
-        popView(tvComboBadge, 1.25f)
-        handler.removeCallbacks(resetComboBadgeRunnable)
-        handler.postDelayed(resetComboBadgeRunnable, COMBO_BADGE_RESET_MS)
-
-        if (visualEffectsEnabled) {
-            spawnFloatingPopup(
-                anchor = lastPressedAnchor ?: ivMascot,
-                text = "🥁 SAHUR!!",
-                isBig = true
-            )
-        }
     }
 
     private fun rebuildKeyboard() {
@@ -206,36 +109,36 @@ class TungKeyboardView @JvmOverloads constructor(
             rows[1].forEach { key -> addView(createCharacterKey(key)) }
         })
 
-        // Row 3 (Left mod + 7 keys + Backspace)
+        // Row 3 (Shift / symbol-alt + 7 keys + Backspace)
         rowsContainer.addView(createRow().apply {
             val leftMod = when (currentPage) {
                 KeyboardPage.LETTERS -> createShiftKey()
                 KeyboardPage.SYMBOLS_1 -> createPageSwitchKey("=\\<", KeyboardPage.SYMBOLS_2, 1.45f)
-                KeyboardPage.SYMBOLS_2 -> createPageSwitchKey("123", KeyboardPage.SYMBOLS_1, 1.45f)
+                KeyboardPage.SYMBOLS_2 -> createPageSwitchKey("?123", KeyboardPage.SYMBOLS_1, 1.45f)
             }
             addView(leftMod)
             rows[2].forEach { key -> addView(createCharacterKey(key)) }
             addView(createBackspaceKey())
         })
 
-        // Row 4 (Mode switch + Comma + Spacebar + Period + Enter)
-        rowsContainer.addView(createRow().apply {
+        // Row 4 (?123/ABC + Comma [long-press -> Settings] + Spacebar + Period + Enter)
+        rowsContainer.addView(createRow(isLastRow = true).apply {
             val modeKey = if (currentPage == KeyboardPage.LETTERS) {
-                createPageSwitchKey("123", KeyboardPage.SYMBOLS_1, 1.4f)
+                createPageSwitchKey("?123", KeyboardPage.SYMBOLS_1, 1.45f)
             } else {
-                createPageSwitchKey("ABC", KeyboardPage.LETTERS, 1.4f)
+                createPageSwitchKey("ABC", KeyboardPage.LETTERS, 1.45f)
             }
             addView(modeKey)
-            addView(createCharacterKey(",", weight = 0.85f, isSpecialStyle = true))
+            addView(createCommaKey())
             addView(createSpaceKey())
-            addView(createCharacterKey(".", weight = 0.85f, isSpecialStyle = true))
+            addView(createCharacterKey(".", weight = 0.9f, isSpecialStyle = true))
             addView(createEnterKey())
         })
 
         refreshShiftVisuals()
     }
 
-    private fun createRow(): LinearLayout {
+    private fun createRow(isLastRow: Boolean = false): LinearLayout {
         return LinearLayout(context).apply {
             orientation = LinearLayout.HORIZONTAL
             gravity = Gravity.CENTER_VERTICAL
@@ -243,7 +146,7 @@ class TungKeyboardView @JvmOverloads constructor(
                 LinearLayout.LayoutParams.MATCH_PARENT,
                 dp(KEY_HEIGHT_DP)
             ).apply {
-                bottomMargin = dp(ROW_GAP_DP)
+                bottomMargin = if (isLastRow) 0 else dp(ROW_GAP_DP)
             }
         }
     }
@@ -252,15 +155,17 @@ class TungKeyboardView @JvmOverloads constructor(
         label: String,
         weight: Float,
         backgroundRes: Int,
-        textSizeSp: Float
+        textSizeSp: Float,
+        textColorRes: Int = R.color.kb_key_text,
+        bold: Boolean = false
     ): TextView {
         return TextView(context).apply {
             text = label
             gravity = Gravity.CENTER
             isAllCaps = false
             setTextSize(TypedValue.COMPLEX_UNIT_SP, textSizeSp)
-            setTextColor(ContextCompat.getColor(context, R.color.text_cream))
-            typeface = Typeface.DEFAULT_BOLD
+            setTextColor(ContextCompat.getColor(context, textColorRes))
+            typeface = if (bold) Typeface.DEFAULT_BOLD else Typeface.DEFAULT
             setBackgroundResource(backgroundRes)
             isClickable = true
             isFocusable = false
@@ -281,18 +186,20 @@ class TungKeyboardView @JvmOverloads constructor(
         isSpecialStyle: Boolean = false
     ): TextView {
         val bgRes = if (isSpecialStyle) R.drawable.bg_key_special else R.drawable.bg_key_normal
+        val colorRes = if (isSpecialStyle) R.color.kb_key_special_text else R.color.kb_key_text
         val btn = createBaseKey(
             label = formatLetter(rawChar),
             weight = weight,
             backgroundRes = bgRes,
-            textSizeSp = 19f
+            textSizeSp = 20f,
+            textColorRes = colorRes,
+            bold = false
         )
         btn.tag = rawChar
         if (currentPage == KeyboardPage.LETTERS && !isSpecialStyle) {
             letterButtons.add(btn)
         }
         btn.setOnClickListener { view ->
-            lastPressedAnchor = view
             val base = view.tag as? String ?: rawChar
             val output = if (currentPage == KeyboardPage.LETTERS && !isSpecialStyle) {
                 formatLetter(base)
@@ -308,12 +215,23 @@ class TungKeyboardView @JvmOverloads constructor(
         return btn
     }
 
+    private fun createCommaKey(): TextView {
+        val btn = createCharacterKey(",", weight = 0.9f, isSpecialStyle = true)
+        btn.isLongClickable = true
+        btn.setOnLongClickListener {
+            actionListener?.onOpenSettings()
+            true
+        }
+        return btn
+    }
+
     private fun createShiftKey(): TextView {
         val btn = createBaseKey(
             label = "⇧",
             weight = 1.45f,
             backgroundRes = R.drawable.bg_key_special,
-            textSizeSp = 18f
+            textSizeSp = 19f,
+            textColorRes = R.color.kb_key_special_text
         )
         shiftButton = btn
         btn.setOnClickListener {
@@ -340,7 +258,9 @@ class TungKeyboardView @JvmOverloads constructor(
             label = label,
             weight = weight,
             backgroundRes = R.drawable.bg_key_special,
-            textSizeSp = 14f
+            textSizeSp = 14f,
+            textColorRes = R.color.kb_key_special_text,
+            bold = false
         )
         btn.setOnClickListener {
             currentPage = target
@@ -355,13 +275,13 @@ class TungKeyboardView @JvmOverloads constructor(
             label = "⌫",
             weight = 1.45f,
             backgroundRes = R.drawable.bg_key_special,
-            textSizeSp = 18f
+            textSizeSp = 19f,
+            textColorRes = R.color.kb_key_special_text
         )
         btn.setOnTouchListener { view, event ->
             when (event.actionMasked) {
                 MotionEvent.ACTION_DOWN -> {
                     view.isPressed = true
-                    lastPressedAnchor = view
                     isBackspaceHeld = true
                     actionListener?.onBackspace()
                     handler.removeCallbacks(backspaceRepeatRunnable)
@@ -382,13 +302,14 @@ class TungKeyboardView @JvmOverloads constructor(
     private fun createSpaceKey(): TextView {
         val btn = createBaseKey(
             label = context.getString(R.string.key_space_label),
-            weight = 4.4f,
+            weight = 4.3f,
             backgroundRes = R.drawable.bg_key_space,
-            textSizeSp = 11.5f
+            textSizeSp = 13f,
+            textColorRes = R.color.kb_space_text,
+            bold = false
         )
         btn.maxLines = 1
-        btn.setOnClickListener { view ->
-            lastPressedAnchor = view
+        btn.setOnClickListener {
             actionListener?.onTextKey(" ", isSpecialKey = true)
         }
         return btn
@@ -397,13 +318,14 @@ class TungKeyboardView @JvmOverloads constructor(
     private fun createEnterKey(): TextView {
         val btn = createBaseKey(
             label = resolveEnterLabel(currentImeOptions),
-            weight = 1.7f,
+            weight = 1.65f,
             backgroundRes = R.drawable.bg_key_special,
-            textSizeSp = 14f
+            textSizeSp = 15f,
+            textColorRes = R.color.kb_key_text,
+            bold = false
         )
         enterButton = btn
-        btn.setOnClickListener { view ->
-            lastPressedAnchor = view
+        btn.setOnClickListener {
             actionListener?.onEnter()
         }
         return btn
@@ -446,113 +368,6 @@ class TungKeyboardView @JvmOverloads constructor(
         }
     }
 
-    private fun bounceMascot(strong: Boolean) {
-        ivMascot.animate().cancel()
-        val scale = if (strong) 1.32f else 1.18f
-        val tilt = if (strong) -14f else -7f
-        ivMascot.animate()
-            .scaleX(scale)
-            .scaleY(scale)
-            .rotation(tilt)
-            .setDuration(75L)
-            .setInterpolator(DecelerateInterpolator())
-            .withEndAction {
-                ivMascot.animate()
-                    .scaleX(1f)
-                    .scaleY(1f)
-                    .rotation(0f)
-                    .setDuration(150L)
-                    .setInterpolator(OvershootInterpolator(2.2f))
-                    .start()
-            }
-            .start()
-    }
-
-    private fun popView(view: View, scale: Float) {
-        view.animate().cancel()
-        view.animate()
-            .scaleX(scale)
-            .scaleY(scale)
-            .setDuration(80L)
-            .withEndAction {
-                view.animate()
-                    .scaleX(1f)
-                    .scaleY(1f)
-                    .setDuration(140L)
-                    .start()
-            }
-            .start()
-    }
-
-    private fun spawnFloatingPopup(anchor: View?, text: String, isBig: Boolean) {
-        if (effectsOverlay.width == 0 || effectsOverlay.height == 0) return
-
-        while (effectsOverlay.childCount >= MAX_CONCURRENT_POPUPS) {
-            effectsOverlay.removeViewAt(0)
-        }
-
-        val popup = TextView(context).apply {
-            this.text = text
-            setTextSize(TypedValue.COMPLEX_UNIT_SP, if (isBig) 18f else 14f)
-            typeface = Typeface.DEFAULT_BOLD
-            setTextColor(
-                ContextCompat.getColor(
-                    context,
-                    if (isBig) R.color.tung_popup_gold else R.color.tung_popup_orange
-                )
-            )
-            setShadowLayer(4f, 0f, 2f, ContextCompat.getColor(context, R.color.wood_bg_dark))
-            layoutParams = LayoutParams(LayoutParams.WRAP_CONTENT, LayoutParams.WRAP_CONTENT)
-        }
-
-        popup.measure(
-            MeasureSpec.makeMeasureSpec(effectsOverlay.width, MeasureSpec.AT_MOST),
-            MeasureSpec.makeMeasureSpec(effectsOverlay.height, MeasureSpec.AT_MOST)
-        )
-
-        val anchorPoint = computeAnchorCenter(anchor)
-        val startX = (anchorPoint.first - popup.measuredWidth / 2f)
-            .coerceIn(dp(8).toFloat(), (effectsOverlay.width - popup.measuredWidth - dp(8)).coerceAtLeast(0).toFloat())
-        val startY = (anchorPoint.second - popup.measuredHeight)
-            .coerceIn(dp(4).toFloat(), (effectsOverlay.height - popup.measuredHeight).coerceAtLeast(0).toFloat())
-
-        popup.x = startX
-        popup.y = startY
-        popup.scaleX = 0.7f
-        popup.scaleY = 0.7f
-        popup.alpha = 1f
-
-        effectsOverlay.addView(popup)
-
-        val travelY = dp(if (isBig) 62 else 46).toFloat()
-        val duration = if (isBig) 560L else 400L
-
-        popup.animate()
-            .translationYBy(-travelY)
-            .scaleX(if (isBig) 1.25f else 1.08f)
-            .scaleY(if (isBig) 1.25f else 1.08f)
-            .alpha(0f)
-            .setDuration(duration)
-            .setInterpolator(DecelerateInterpolator())
-            .withEndAction {
-                effectsOverlay.removeView(popup)
-            }
-            .start()
-    }
-
-    private fun computeAnchorCenter(anchor: View?): Pair<Float, Float> {
-        if (anchor == null || anchor.width == 0 || anchor.height == 0) {
-            return Pair(effectsOverlay.width / 2f, effectsOverlay.height * 0.45f)
-        }
-        val overlayLoc = IntArray(2)
-        val anchorLoc = IntArray(2)
-        effectsOverlay.getLocationInWindow(overlayLoc)
-        anchor.getLocationInWindow(anchorLoc)
-        val centerX = (anchorLoc[0] - overlayLoc[0]) + anchor.width / 2f
-        val topY = (anchorLoc[1] - overlayLoc[1]).toFloat()
-        return Pair(centerX, topY)
-    }
-
     private fun stopBackspaceRepeat() {
         isBackspaceHeld = false
         handler.removeCallbacks(backspaceRepeatRunnable)
@@ -561,8 +376,6 @@ class TungKeyboardView @JvmOverloads constructor(
     override fun onDetachedFromWindow() {
         super.onDetachedFromWindow()
         stopBackspaceRepeat()
-        handler.removeCallbacks(resetComboBadgeRunnable)
-        effectsOverlay.removeAllViews()
     }
 
     private fun dp(value: Int): Int {
@@ -574,13 +387,11 @@ class TungKeyboardView @JvmOverloads constructor(
     }
 
     companion object {
-        private const val KEY_HEIGHT_DP = 46
-        private const val ROW_GAP_DP = 6
+        private const val KEY_HEIGHT_DP = 48
+        private const val ROW_GAP_DP = 7
         private const val KEY_HORIZONTAL_MARGIN_DP = 2
         private const val BACKSPACE_INITIAL_DELAY_MS = 380L
         private const val BACKSPACE_REPEAT_INTERVAL_MS = 55L
         private const val DOUBLE_TAP_CAPS_MS = 350L
-        private const val COMBO_BADGE_RESET_MS = 1600L
-        private const val MAX_CONCURRENT_POPUPS = 8
     }
 }

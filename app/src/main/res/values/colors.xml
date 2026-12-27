@@ -1,32 +1,29 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <!-- Warm wooden / amber / dark-espresso palette -->
+    <!-- Dark espresso / amber theme palette (shared with Companion App) -->
     <color name="wood_bg_dark">#1E130C</color>
     <color name="wood_dark">#2B1B12</color>
     <color name="wood_card">#2E1D13</color>
     <color name="wood_medium">#4A2E1B</color>
     <color name="wood_key">#6B4423</color>
-    <color name="wood_key_bottom">#543419</color>
     <color name="wood_key_border">#8A5A32</color>
-    <color name="wood_key_shadow">#1A0F09</color>
-    <color name="wood_key_special">#3E2718</color>
-    <color name="wood_key_special_pressed">#B45309</color>
     <color name="wood_key_pressed">#D97706</color>
-    <color name="wood_space">#5A381D</color>
-    <color name="wood_space_pressed">#B45309</color>
-
-    <!-- Accents & Text -->
     <color name="accent_gold">#F59E0B</color>
     <color name="accent_amber_bright">#FBBF24</color>
-    <color name="accent_orange">#EA580C</color>
     <color name="text_cream">#FEF3C7</color>
     <color name="text_muted">#D6B89A</color>
     <color name="badge_bg">#78350F</color>
-    <color name="toolbar_btn_bg">#3A2315</color>
 
-    <!-- Popup & Status -->
-    <color name="tung_popup_gold">#FCD34D</color>
-    <color name="tung_popup_orange">#FB923C</color>
-    <color name="status_ok">#22C55E</color>
-    <color name="status_warn">#F59E0B</color>
+    <!-- Clean Gboard-style translucent keyboard palette -->
+    <color name="kb_scrim">#44000000</color>
+    <color name="kb_key_normal">#A61F1F24</color>
+    <color name="kb_key_normal_pressed">#DD3C3C46</color>
+    <color name="kb_key_special">#BF141418</color>
+    <color name="kb_key_special_pressed">#DD3C3C46</color>
+    <color name="kb_key_selected">#DD3C3C46</color>
+    <color name="kb_key_stroke">#26FFFFFF</color>
+    <color name="kb_key_selected_stroke">#B3FFFFFF</color>
+    <color name="kb_key_text">#FFFFFF</color>
+    <color name="kb_key_special_text">#E6E6EB</color>
+    <color name="kb_space_text">#CCFFFFFF</color>
 </resources>
