@@ -2,6 +2,7 @@ package com.tungsahur.keyboard.data
 
 import android.content.Context
 import android.content.SharedPreferences
+import android.os.Build
 
 class TungPrefs(context: Context) {
 
@@ -13,6 +14,16 @@ class TungPrefs(context: Context) {
 
         companion object {
             fun fromKey(k: String?): SoundMode = entries.find { it.key == k } ?: CLASSIC
+        }
+    }
+
+    enum class LayoutStyle(val key: String) {
+        AUTO("auto"),
+        SAMSUNG("samsung"),
+        COMPACT("compact");
+
+        companion object {
+            fun fromKey(k: String?): LayoutStyle = entries.find { it.key == k } ?: AUTO
         }
     }
 
@@ -79,6 +90,34 @@ class TungPrefs(context: Context) {
             prefs.edit().putString(KEY_CUSTOM_AUDIO_NAME, value).apply()
         }
 
+    var layoutStyle: LayoutStyle
+        get() = LayoutStyle.fromKey(prefs.getString(KEY_LAYOUT_STYLE, LayoutStyle.AUTO.key))
+        set(value) {
+            prefs.edit().putString(KEY_LAYOUT_STYLE, value.key).apply()
+        }
+
+    fun resolveEffectiveStyle(): LayoutStyle {
+        val current = layoutStyle
+        if (current != LayoutStyle.AUTO) return current
+        return if (Build.MANUFACTURER.equals("samsung", ignoreCase = true)) {
+            LayoutStyle.SAMSUNG
+        } else {
+            LayoutStyle.COMPACT
+        }
+    }
+
+    var showNumberRow: Boolean
+        get() = prefs.getBoolean(KEY_SHOW_NUMBER_ROW, true)
+        set(value) {
+            prefs.edit().putBoolean(KEY_SHOW_NUMBER_ROW, value).apply()
+        }
+
+    var autoCapitalize: Boolean
+        get() = prefs.getBoolean(KEY_AUTO_CAPITALIZE, true)
+        set(value) {
+            prefs.edit().putBoolean(KEY_AUTO_CAPITALIZE, value).apply()
+        }
+
     fun registerListener(listener: SharedPreferences.OnSharedPreferenceChangeListener) {
         prefs.registerOnSharedPreferenceChangeListener(listener)
     }
@@ -100,5 +139,8 @@ class TungPrefs(context: Context) {
         const val KEY_IS_MUTED = "is_muted"
         const val KEY_CUSTOM_AUDIO_PATH = "custom_audio_path"
         const val KEY_CUSTOM_AUDIO_NAME = "custom_audio_name"
+        const val KEY_LAYOUT_STYLE = "layout_style"
+        const val KEY_SHOW_NUMBER_ROW = "show_number_row"
+        const val KEY_AUTO_CAPITALIZE = "auto_capitalize"
     }
 }

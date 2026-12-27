@@ -5,7 +5,7 @@
     android:layout_height="wrap_content"
     android:background="#121216">
 
-    <!-- Full-bleed Tung Tung Tung Sahur background bounded strictly to the 4 key rows -->
+    <!-- Full-bleed Tung Tung Tung Sahur background bounded strictly to keyboardRowsContainer -->
     <ImageView
         android:id="@+id/ivKeyboardBackground"
         android:layout_width="0dp"
@@ -30,19 +30,127 @@
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="@id/keyboardRowsContainer" />
 
-    <!-- Standard 4-row keyboard container (rendered on top, defines exact ~227dp height) -->
+    <!-- Master vertical container defining the exact wrap_content keyboard height -->
     <LinearLayout
         android:id="@+id/keyboardRowsContainer"
         android:layout_width="0dp"
         android:layout_height="wrap_content"
         android:orientation="vertical"
-        android:paddingStart="4dp"
-        android:paddingTop="6dp"
-        android:paddingEnd="4dp"
-        android:paddingBottom="8dp"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toTopOf="parent" />
+        app:layout_constraintTop_toTopOf="parent">
+
+        <!-- Samsung-style monochrome utility toolbar (38dp) -->
+        <LinearLayout
+            android:id="@+id/utilityToolbar"
+            android:layout_width="match_parent"
+            android:layout_height="38dp"
+            android:background="@color/kb_toolbar_bg"
+            android:gravity="center_vertical"
+            android:orientation="horizontal"
+            android:paddingStart="6dp"
+            android:paddingEnd="6dp">
+
+            <ImageButton
+                android:id="@+id/btnToolbarEmoji"
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_weight="1"
+                android:background="?android:attr/selectableItemBackgroundBorderless"
+                android:contentDescription="@string/cd_toolbar_emoji"
+                android:padding="7dp"
+                android:scaleType="centerInside"
+                android:src="@drawable/ic_kb_emoji" />
+
+            <ImageButton
+                android:id="@+id/btnToolbarClipboard"
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_weight="1"
+                android:background="?android:attr/selectableItemBackgroundBorderless"
+                android:contentDescription="@string/cd_toolbar_clipboard"
+                android:padding="7dp"
+                android:scaleType="centerInside"
+                android:src="@drawable/ic_kb_clipboard" />
+
+            <ImageButton
+                android:id="@+id/btnToolbarMute"
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_weight="1"
+                android:background="?android:attr/selectableItemBackgroundBorderless"
+                android:contentDescription="@string/cd_toolbar_mute"
+                android:padding="7dp"
+                android:scaleType="centerInside"
+                android:src="@drawable/ic_kb_sound_on" />
+
+            <ImageButton
+                android:id="@+id/btnToolbarSettings"
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_weight="1"
+                android:background="?android:attr/selectableItemBackgroundBorderless"
+                android:contentDescription="@string/cd_toolbar_settings"
+                android:padding="7dp"
+                android:scaleType="centerInside"
+                android:src="@drawable/ic_kb_settings" />
+
+            <ImageButton
+                android:id="@+id/btnToolbarSwitch"
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_weight="1"
+                android:background="?android:attr/selectableItemBackgroundBorderless"
+                android:contentDescription="@string/cd_toolbar_switch"
+                android:padding="7dp"
+                android:scaleType="centerInside"
+                android:src="@drawable/ic_kb_globe" />
+        </LinearLayout>
+
+        <!-- Quick 1-tap clipboard paste strip (hidden by default) -->
+        <LinearLayout
+            android:id="@+id/clipboardStrip"
+            android:layout_width="match_parent"
+            android:layout_height="36dp"
+            android:background="@color/kb_clipboard_bg"
+            android:gravity="center_vertical"
+            android:orientation="horizontal"
+            android:paddingStart="10dp"
+            android:paddingEnd="8dp"
+            android:visibility="gone">
+
+            <TextView
+                android:id="@+id/tvClipboardPreview"
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_weight="1"
+                android:ellipsize="end"
+                android:gravity="center_vertical"
+                android:maxLines="1"
+                android:textColor="@color/kb_key_text"
+                android:textSize="13sp" />
+
+            <TextView
+                android:id="@+id/btnClipboardClose"
+                android:layout_width="30dp"
+                android:layout_height="match_parent"
+                android:gravity="center"
+                android:text="✕"
+                android:textColor="@color/kb_key_special_text"
+                android:textSize="14sp" />
+        </LinearLayout>
+
+        <!-- Dynamic key rows or inline emoji panel -->
+        <LinearLayout
+            android:id="@+id/keyRowsHost"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:paddingStart="4dp"
+            android:paddingTop="6dp"
+            android:paddingEnd="4dp"
+            android:paddingBottom="8dp" />
+    </LinearLayout>
 
 </androidx.constraintlayout.widget.ConstraintLayout>

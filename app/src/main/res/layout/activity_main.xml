@@ -257,7 +257,73 @@
                 app:cornerRadius="12dp" />
         </LinearLayout>
 
-        <!-- 5. Settings Card -->
+        <!-- 5. Keyboard Layout Card -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="14dp"
+            android:background="@drawable/bg_card_wood"
+            android:orientation="vertical"
+            android:padding="16dp">
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="8dp"
+                android:text="Disposición del teclado"
+                android:textColor="#F59E0B"
+                android:textSize="16sp"
+                android:textStyle="bold" />
+
+            <RadioGroup
+                android:id="@+id/rgLayoutStyle"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical">
+
+                <com.google.android.material.radiobutton.MaterialRadioButton
+                    android:id="@+id/rbLayoutAuto"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:paddingStart="6dp"
+                    android:text="Automático (detecta tu teléfono)"
+                    android:textColor="#FEF3C7"
+                    android:textSize="15sp"
+                    app:buttonTint="#F59E0B" />
+
+                <com.google.android.material.radiobutton.MaterialRadioButton
+                    android:id="@+id/rbLayoutSamsung"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:paddingStart="6dp"
+                    android:text="Estilo Samsung (fila numérica + barra)"
+                    android:textColor="#FEF3C7"
+                    android:textSize="15sp"
+                    app:buttonTint="#F59E0B" />
+
+                <com.google.android.material.radiobutton.MaterialRadioButton
+                    android:id="@+id/rbLayoutCompact"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:paddingStart="6dp"
+                    android:text="Compacto"
+                    android:textColor="#FEF3C7"
+                    android:textSize="15sp"
+                    app:buttonTint="#F59E0B" />
+            </RadioGroup>
+
+            <TextView
+                android:id="@+id/tvDetectedDevice"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="4dp"
+                android:layout_marginTop="4dp"
+                android:text="Detectado: Samsung"
+                android:textColor="#C4A484"
+                android:textSize="12sp" />
+        </LinearLayout>
+
+        <!-- 6. Settings Card -->
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
@@ -327,6 +393,24 @@
                 android:layout_height="wrap_content"
                 android:layout_marginTop="6dp"
                 android:text="Vibración al escribir"
+                android:textColor="#FEF3C7"
+                android:textSize="14sp" />
+
+            <com.google.android.material.materialswitch.MaterialSwitch
+                android:id="@+id/switchShowNumberRow"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="6dp"
+                android:text="Fila de números (1–0)"
+                android:textColor="#FEF3C7"
+                android:textSize="14sp" />
+
+            <com.google.android.material.materialswitch.MaterialSwitch
+                android:id="@+id/switchAutoCapitalize"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="6dp"
+                android:text="Mayúscula automática"
                 android:textColor="#FEF3C7"
                 android:textSize="14sp" />
         </LinearLayout>

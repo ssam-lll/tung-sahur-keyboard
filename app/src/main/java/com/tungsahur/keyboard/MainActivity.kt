@@ -4,6 +4,7 @@ import android.content.Context
 import android.content.Intent
 import android.graphics.Color
 import android.net.Uri
+import android.os.Build
 import android.os.Bundle
 import android.provider.OpenableColumns
 import android.provider.Settings
@@ -137,6 +138,18 @@ class MainActivity : AppCompatActivity() {
             soundEngine.testCurrentSound()
         }
 
+        binding.rgLayoutStyle.setOnCheckedChangeListener { _, checkedId ->
+            if (isSyncingUi) return@setOnCheckedChangeListener
+            val style = when (checkedId) {
+                R.id.rbLayoutAuto -> TungPrefs.LayoutStyle.AUTO
+                R.id.rbLayoutSamsung -> TungPrefs.LayoutStyle.SAMSUNG
+                R.id.rbLayoutCompact -> TungPrefs.LayoutStyle.COMPACT
+                else -> return@setOnCheckedChangeListener
+            }
+            prefs.layoutStyle = style
+            updateDetectedDeviceHint()
+        }
+
         binding.sliderVolume.addOnChangeListener { _, value, fromUser ->
             val percent = value.roundToInt().coerceIn(0, 100)
             binding.tvVolumeValue.text = "$percent%"
@@ -157,6 +170,18 @@ class MainActivity : AppCompatActivity() {
         binding.switchHaptic.setOnCheckedChangeListener { _, isChecked ->
             if (!isSyncingUi) {
                 prefs.hapticEnabled = isChecked
+            }
+        }
+
+        binding.switchShowNumberRow.setOnCheckedChangeListener { _, isChecked ->
+            if (!isSyncingUi) {
+                prefs.showNumberRow = isChecked
+            }
+        }
+
+        binding.switchAutoCapitalize.setOnCheckedChangeListener { _, isChecked ->
+            if (!isSyncingUi) {
+                prefs.autoCapitalize = isChecked
             }
         }
     }
@@ -180,15 +205,41 @@ class MainActivity : AppCompatActivity() {
                 "Ningún audio personalizado importado"
             }
 
+            val layoutRadioId = when (prefs.layoutStyle) {
+                TungPrefs.LayoutStyle.AUTO -> R.id.rbLayoutAuto
+                TungPrefs.LayoutStyle.SAMSUNG -> R.id.rbLayoutSamsung
+                TungPrefs.LayoutStyle.COMPACT -> R.id.rbLayoutCompact
+            }
+            if (binding.rgLayoutStyle.checkedRadioButtonId != layoutRadioId) {
+                binding.rgLayoutStyle.check(layoutRadioId)
+            }
+            updateDetectedDeviceHint()
+
             val volumePercent = (prefs.volume.coerceIn(0f, 1f) * 100f).roundToInt()
             binding.sliderVolume.value = volumePercent.toFloat()
             binding.tvVolumeValue.text = "$volumePercent%"
 
             binding.switchPitchVariation.isChecked = prefs.pitchVariation
             binding.switchHaptic.isChecked = prefs.hapticEnabled
+            binding.switchShowNumberRow.isChecked = prefs.showNumberRow
+            binding.switchAutoCapitalize.isChecked = prefs.autoCapitalize
         } finally {
             isSyncingUi = false
         }
+    }
+
+    private fun updateDetectedDeviceHint() {
+        val rawManufacturer = Build.MANUFACTURER.orEmpty().trim()
+        val manufacturer = if (rawManufacturer.isNotEmpty()) {
+            rawManufacturer.replaceFirstChar { it.uppercaseChar() }
+        } else {
+            "Android"
+        }
+        val effectiveLabel = when (prefs.resolveEffectiveStyle()) {
+            TungPrefs.LayoutStyle.SAMSUNG -> "Estilo Samsung"
+            else -> "Compacto"
+        }
+        binding.tvDetectedDevice.text = "Detectado: $manufacturer ($effectiveLabel)"
     }
 
     private fun updateKeyboardSetupStatus() {

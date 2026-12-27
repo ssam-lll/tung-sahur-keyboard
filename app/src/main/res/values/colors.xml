@@ -14,8 +14,10 @@
     <color name="text_muted">#D6B89A</color>
     <color name="badge_bg">#78350F</color>
 
-    <!-- Clean Gboard-style translucent keyboard palette -->
+    <!-- Clean Samsung / Gboard-style translucent keyboard palette -->
     <color name="kb_scrim">#44000000</color>
+    <color name="kb_toolbar_bg">#B0121216</color>
+    <color name="kb_clipboard_bg">#CC141418</color>
     <color name="kb_key_normal">#A61F1F24</color>
     <color name="kb_key_normal_pressed">#DD3C3C46</color>
     <color name="kb_key_special">#BF141418</color>
@@ -26,4 +28,5 @@
     <color name="kb_key_text">#FFFFFF</color>
     <color name="kb_key_special_text">#E6E6EB</color>
     <color name="kb_space_text">#CCFFFFFF</color>
+    <color name="kb_tab_inactive">#99E6E6EB</color>
 </resources>

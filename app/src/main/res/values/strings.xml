@@ -8,10 +8,19 @@
     <string name="subtype_en">English</string>
 
     <!-- Keyboard Keys -->
-    <string name="key_space_label">español</string>
+    <string name="key_space_label">Español</string>
     <string name="key_enter_done">Listo</string>
     <string name="key_enter_search">Buscar</string>
     <string name="key_enter_send">Enviar</string>
     <string name="key_enter_go">Ir</string>
     <string name="key_enter_next">Sig.</string>
+
+    <!-- Utility Toolbar & Panels -->
+    <string name="cd_toolbar_emoji">Emojis</string>
+    <string name="cd_toolbar_clipboard">Portapapeles</string>
+    <string name="cd_toolbar_mute">Silenciar o activar sonido</string>
+    <string name="cd_toolbar_settings">Ajustes del teclado</string>
+    <string name="cd_toolbar_switch">Cambiar teclado</string>
+    <string name="clipboard_empty">Portapapeles vacío</string>
+    <string name="clipboard_paste_prefix">Pegar: %s</string>
 </resources>
