@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Tung Tung Tung Sahur Keyboard</string>
+    <string name="ime_name">Tung Tung Tung Sahur</string>
+    <string name="ime_subtype_es">Español (Tung Sahur)</string>
+    <string name="ime_subtype_en">English (Tung Sahur)</string>
+    <string name="subtype_es">Español (Tung Sahur)</string>
+    <string name="subtype_en">English (Tung Sahur)</string>
+
+    <!-- Keyboard Toolbar -->
+    <string name="toolbar_combo_ready">🥁 TUNG!</string>
+    <string name="toolbar_combo_format">🥁 TUNG x%d!</string>
+    <string name="toolbar_sahur_btn">🔥 SAHUR!</string>
+    <string name="cd_mascot">Mascota Tung Tung Tung Sahur</string>
+    <string name="cd_mute">Silenciar o activar sonido</string>
+    <string name="cd_settings">Abrir ajustes del teclado</string>
+
+    <!-- Keyboard Special Keys -->
+    <string name="key_space_label">🥁 TUNG TUNG TUNG SAHUR</string>
+    <string name="key_enter_done">Listo</string>
+    <string name="key_enter_search">Buscar</string>
+    <string name="key_enter_send">Enviar</string>
+    <string name="key_enter_go">Ir</string>
+    <string name="key_enter_next">Sig.</string>
+</resources>

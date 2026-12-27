@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="Theme.TungSahurKeyboard" parent="Theme.Material3.Dark.NoActionBar">
+        <item name="colorPrimary">@color/accent_gold</item>
+        <item name="colorOnPrimary">@color/wood_bg_dark</item>
+        <item name="colorPrimaryContainer">@color/badge_bg</item>
+        <item name="colorOnPrimaryContainer">@color/text_cream</item>
+        <item name="colorSecondary">@color/wood_key_pressed</item>
+        <item name="colorOnSecondary">@color/wood_bg_dark</item>
+        <item name="android:colorBackground">@color/wood_bg_dark</item>
+        <item name="colorSurface">@color/wood_card</item>
+        <item name="colorOnSurface">@color/text_cream</item>
+        <item name="colorSurfaceVariant">@color/wood_medium</item>
+        <item name="colorOnSurfaceVariant">@color/text_muted</item>
+        <item name="colorOutline">@color/wood_key_border</item>
+        <item name="android:statusBarColor">@color/wood_bg_dark</item>
+        <item name="android:navigationBarColor">@color/wood_bg_dark</item>
+    </style>
+</resources>
